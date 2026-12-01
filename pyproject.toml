@@ -1,0 +1,10 @@
+[project]
+name = "hajj-food-distribution-optimizer"
+version = "2.0.0"
+description = "Integer-programming model for Hajj meal distribution, solved with a from-scratch Simplex and Branch and Bound"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "matplotlib>=3.7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
