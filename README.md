@@ -32,22 +32,39 @@ numbers) and solved with:
 Both are implemented from scratch with NumPy. No optimization libraries are
 used: SciPy appears only in the test suite, as an independent check.
 
-## Group project and my contribution
+## Project background and contributions
+
+This repository mixes work from three sources, kept separate below.
+
+### 1. My contribution to the coursework: the optimization part
 
 This was a **group coursework project** for *AI382 Introduction to Artificial
-Intelligence* (problem Variant B3: three kitchens, four camps).
+Intelligence* (problem Variant B3: three kitchens, four camps). Within the
+group, **I was responsible for the optimization part**:
+- the **optimization model**: decision variables and the integer-programming formulation
+- the **objective function**: minimizing total delivery cost
+- the **constraints**: kitchen capacity, exact camp demand, non-negativity and integrality
+- the **optimization-related implementation**
 
-**My responsibility in the group was the optimization part:**
-- the **optimization model**: decision variables and the integer-programming formulation,
-- the **objective function** (total delivery cost),
-- the **constraints** (kitchen capacity, camp demand, non-negativity, integrality), and
-- the **optimization-related implementation**.
+### 2. The original group project
 
-Other parts of the coursework were completed by my teammates. The code as
-submitted is kept unchanged in [`original-coursework/`](original-coursework/).
-The refactoring, fixes, tests, truckload extension and this documentation were
-added by me after the course. See
-[Original coursework vs. improvements](#original-coursework-vs-improvements).
+The submitted program (`main.py` and `optimizer.py`) was the group's combined
+work. It included the Big-M Simplex solver, a depth-first Branch and Bound,
+results tables, a cost-sensitivity scenario and a tree plot. Parts outside the
+optimization work were completed by my teammates. The code is kept **unchanged**
+in [`original-coursework/`](original-coursework/).
+
+### 3. Post-course improvements (not part of the coursework)
+
+Made after the course was finished. None of this was part of the graded
+submission:
+- **solver changes:** iteration-limit and solver-failure reporting, Bland's anti-cycling rule, support for any number of kitchens and camps, a configurable output folder
+- **best-first search** alongside the original depth-first search
+- the **demand-sensitivity scenario** and the **truckload extension**
+- the package structure, tree-layout figure, **406 automated tests**, CI and this README
+
+See [Original coursework vs. improvements](#original-coursework-vs-improvements)
+for an item-by-item comparison.
 
 ## The optimization model
 
@@ -224,7 +241,11 @@ hajj-food-distribution-optimizer/
 
 ## Original coursework vs. improvements
 
-| Area | Submitted coursework | This repository |
+The left column is the original group submission. The right column lists the
+post-course improvements described in
+[Project background and contributions](#project-background-and-contributions).
+
+| Area | Submitted group coursework | Post-course improvements |
 |---|---|---|
 | Structure | `main.py` + `optimizer.py` scripts | Installable package with separate solver, model, plotting and CLI modules |
 | Running it | Tree image saved to a fixed `/mnt/user-data/outputs/` path, which fails on most machines | `--out` option; folder created automatically |
